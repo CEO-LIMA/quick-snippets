@@ -12,7 +12,7 @@ export const snippets = [
         titulo: "Criar Branch de Feature/Refactor",
         tag: "Git",
         codigo: "git switch -c refactor/nome-da-tarefa",
-        favorito: true
+        favorito: false
     },
     
     {
@@ -27,7 +27,7 @@ export const snippets = [
         titulo: "Event Delegation com Closest",
         tag: "DOM",
         codigo: 'const item = e.target.closest("[data-id]");\nif (!item) return;',
-        favorito: true
+        favorito: false
     },
     {
         id: 5,
@@ -41,7 +41,7 @@ export const snippets = [
         titulo: "Prompt: Revisão Socrática (Sem Código Pronto)",
         tag: "IA Prompt",
         codigo: "Analise minha lógica e aponte apenas os bugs de fluxo sem escrever o código final para mim.",
-        favorito: true
+        favorito: false
     }
 
 ];

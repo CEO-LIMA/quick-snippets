@@ -9,8 +9,15 @@
   <body>
     <header class="topo">
       <h1>QuickSnippets</h1>
-      <p>Atalhos de Git, DOM e prompts com Event Delegation</p>
+      <p>Busque, filtre e favorite seus principais trechos de código e prompts.</p>
     </header>
+    <div class="dropdown-filtro">
+      <button type="button" id="btn-dropdown">Filtrar: Todos ▾</button>
+      <div id="dropdown-menu" class="oculto">
+        <input type="text" id="busca-categoria" placeholder="Buscar tag...">
+        <nav id="filtros-container""></nav>
+      </div>
+    </div>
     <main id="snippets-container"></main>
     <script type="module" src="src/index.js"></script>
   </body>

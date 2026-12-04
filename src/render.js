@@ -1,12 +1,13 @@
 import { snippets } from "./data.js";
 
 const container = document.getElementById("snippets-container")
+const filtros = document.getElementById("filtros-container");
 
 
-export const renderizarSnippets = () => {
+export const renderizarSnippets = (lista = snippets) => {
     container.innerHTML = "";
 
-    snippets.forEach((snippet) => {
+    lista.forEach((snippet) => {
         const card =document.createElement("article");
         card.classList.add("snippets-card");
         card.dataset.id = snippet.id;
@@ -25,5 +26,18 @@ export const renderizarSnippets = () => {
             </div>
         `;
         container.appendChild(card);
+    });
+};
+
+export const renderizarFiltros = (categorias) => {
+    filtros.innerHTML = "";
+
+    categorias.forEach((categoria) => {
+        const button = document.createElement("button")
+        button.dataset.categoria = categoria;
+        button.textContent = categoria;
+
+        filtros.appendChild(button);
+
     });
 };
