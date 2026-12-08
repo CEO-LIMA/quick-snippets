@@ -7,6 +7,7 @@ const btnDropdown = document.getElementById("btn-dropdown");
 const dropdownMenu = document.getElementById("dropdown-menu");
 const buscarCategoria = document.getElementById("busca-categoria");
 
+
 const categorias = [
   "Todos",
   "Favoritos",
@@ -14,7 +15,7 @@ const categorias = [
 ];
 const salvos = localStorage.getItem("snippets");
 
-let estadoSnippets;
+let estadoSnippets = salvos ? JSON.parse(salvos) : [...snippets];
 let categoriaAtual = "Todos";
 
 const renderizarComFiltro = () => {
@@ -75,7 +76,16 @@ const lidarComCliqueContainer = (e) => {
     snippet.favorito = !snippet.favorito;
     renderizarComFiltro();
   }
+  if (botao.dataset.action === "deletar"){
+    deletarSnippet(id);
+  }
 };
+
+const deletarSnippet = (id) => {
+  estadoSnippets = estadoSnippets.filter((snippet) => snippet.id !== id);
+  localStorage.setItem('snippets', JSON.stringify(estadoSnippets));
+  renderizarComFiltro()
+}
 
 btnDropdown.addEventListener("click", (e) => {
   dropdownMenu.classList.toggle("oculto");
@@ -83,5 +93,5 @@ btnDropdown.addEventListener("click", (e) => {
 container.addEventListener("click", lidarComCliqueContainer);
 filtros.addEventListener("click", lidarComFiltro);
 buscarCategoria.addEventListener("input", lidarComBusca);
-renderizarSnippets();
+renderizarSnippets(estadoSnippets);
 renderizarFiltros(categorias);
