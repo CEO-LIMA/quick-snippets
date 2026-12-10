@@ -6,6 +6,10 @@ const filtros = document.getElementById("filtros-container");
 const btnDropdown = document.getElementById("btn-dropdown");
 const dropdownMenu = document.getElementById("dropdown-menu");
 const buscarCategoria = document.getElementById("busca-categoria");
+const adicionarSnippet = document.getElementById("adicionar-snippet");
+const modalSnippet = document.getElementById("modal-snippet");
+const formularioCard = document.getElementById("formulario-do-card");
+const fecharModal = document.getElementById("fechar-modal");
 
 
 const categorias = [
@@ -93,5 +97,30 @@ btnDropdown.addEventListener("click", (e) => {
 container.addEventListener("click", lidarComCliqueContainer);
 filtros.addEventListener("click", lidarComFiltro);
 buscarCategoria.addEventListener("input", lidarComBusca);
+adicionarSnippet.addEventListener("click", () => {
+  modalSnippet.showModal();
+})
+fecharModal.addEventListener("click", () => {
+  modalSnippet.close();
+})
+formularioCard.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nome = formularioCard.querySelector("#nome-snippet").value;
+  const tag = formularioCard.querySelector("#tag-snippet").value;
+  const conteudo = formularioCard.querySelector("#conteudo-snippet").value;
+
+  const novoSnippet = {
+    id: Date.now(),
+    titulo: nome,
+    tag: tag,
+    codigo: conteudo,
+    favorito: false
+  }
+  estadoSnippets.push(novoSnippet);
+  localStorage.setItem('snippets', JSON.stringify(estadoSnippets));
+  renderizarSnippets(estadoSnippets);
+  console.log(novoSnippet);
+  formularioCard.reset();
+})
 renderizarSnippets(estadoSnippets);
 renderizarFiltros(categorias);
