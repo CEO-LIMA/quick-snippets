@@ -77,30 +77,36 @@ const lidarComCliqueContainer = (e) => {
   const botao = e.target.closest("[data-action]");
   if (!botao) return;
 
+  const acao = botao.dataset.action;
+
+  // 1. Intercepta ações que não dependem de um card existente (sem data-id)
+  if (acao === "novo-snippet") {
+    idEmEdicao = null;
+    formularioCard.reset();
+    modalSnippet.showModal();
+    return;
+  }
+
+  // exige um card com data-id
   const card = botao.closest("[data-id]");
+  if (!card) return;
+
   const id = Number(card.dataset.id);
-  // 3. Busca sempre no estado atual, não no data.js estático
   const snippet = estadoSnippets.find((item) => item.id === id);
 
-  if (botao.dataset.action === "copiar") {
+  if (acao === "copiar") {
     navigator.clipboard.writeText(snippet.codigo);
     botao.textContent = "Copiado!";
     setTimeout(() => {
       botao.textContent = "Copiar";
     }, 1500);
-  }
-
-  if (botao.dataset.action === "favoritar") {
+  } else if (acao === "favoritar") {
     snippet.favorito = !snippet.favorito;
     localStorage.setItem("snippets", JSON.stringify(estadoSnippets));
     renderizarComFiltro();
-  }
-
-  if (botao.dataset.action === "editar") {
+  } else if (acao === "editar") {
     prepararEdicao(id);
-  }
-
-  if (botao.dataset.action === "deletar") {
+  } else if (acao === "deletar") {
     deletarSnippet(id);
   }
 };
