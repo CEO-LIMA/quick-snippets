@@ -26,6 +26,7 @@ export const renderizarSnippets = (lista = snippets) => {
             <div class="acoes">
                 <button type="button" data-action="copiar">Copiar</button>
                 <button type="button" data-action="deletar">Deletar</button>
+                <button type="button" data-action="editar">&#9998</button>
                 <button type="button" data-action="favoritar">
                     ${snippet.favorito ? "★" : "☆"}
                 </button>
