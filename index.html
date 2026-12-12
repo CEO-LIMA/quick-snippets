@@ -18,6 +18,20 @@
         <nav id="filtros-container""></nav>
       </div>
     </div>
+    <button id="adicionar-snippet">+ Novo Snippet</button>
+    <dialog id="modal-snippet">
+      <form id="formulario-do-card">
+        <div class="modal-header">
+          <input type="text" id="nome-snippet" placeholder="Titulo">
+          <input type="text" id="tag-snippet" placeholder="Tag">
+        </div>
+        <textarea id="conteudo-snippet" placeholder="Seu Snippet"></textarea>
+        <div class="modal-footer">
+          <button type="submit">Add</button>
+          <button type="button" id="fechar-modal">Fechar</button>
+        </div>
+      </form>
+    </dialog>
     <main id="snippets-container"></main>
     <script type="module" src="src/index.js"></script>
   </body>
